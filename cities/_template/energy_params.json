@@ -1,0 +1,18 @@
+{
+  "city_id": "__CITY_ID__",
+  "utility": "__UTILITY_NAME__",
+  "grid": "__GRID_OPERATOR__",
+  "generation_sources": {
+    "coal": {"max_mw": 0, "cost_inr_per_kwh": 0.0, "emission_kg_co2_per_mwh": 820},
+    "solar": {"max_mw": 0, "cost_inr_per_kwh": 0.0, "emission_kg_co2_per_mwh": 0},
+    "wind": {"max_mw": 0, "cost_inr_per_kwh": 0.0, "emission_kg_co2_per_mwh": 0},
+    "hydro": {"max_mw": 0, "cost_inr_per_kwh": 0.0, "emission_kg_co2_per_mwh": 0}
+  },
+  "constraints": {
+    "min_renewable_fraction": 0.30,
+    "peak_demand_mw": 0,
+    "base_demand_mw": 0
+  },
+  "pm25_emission_trigger_ugm3": 60,
+  "data_source_url": ""
+}

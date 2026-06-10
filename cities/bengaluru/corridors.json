@@ -1,0 +1,171 @@
+[
+  {
+    "corridor_id": "silk_board",
+    "display_name": "Silk Board Junction",
+    "coordinates": [
+      [77.6235, 12.9150], [77.6234, 12.9160], [77.6233, 12.9168], 
+      [77.6230, 12.9175], [77.6225, 12.9185], [77.6218, 12.9198],
+      [77.6210, 12.9210], [77.6202, 12.9222], [77.6195, 12.9235],
+      [77.6188, 12.9250], [77.6182, 12.9265], [77.6176, 12.9280],
+      [77.6170, 12.9295], [77.6165, 12.9310], [77.6160, 12.9325],
+      [77.6155, 12.9340], [77.6150, 12.9355], [77.6145, 12.9370],
+      [77.6140, 12.9385], [77.6135, 12.9400]
+    ],
+    "road_name": "Hosur Road / Outer Ring Road",
+    "direction": "bidirectional",
+    "length_km": 2.8,
+    "lanes": 6,
+    "baseline_speed_kmh": 35,
+    "peak_speed_kmh": 12,
+    "peak_hours": [[7.5, 10.0], [17.0, 20.5]],
+    "max_density_veh_per_km": 180,
+    "aqicn_station_nearby": "@11293",
+    "notes": "Asia's worst bottleneck. Precision path following Hosur Road curve."
+  },
+  {
+    "corridor_id": "orr_marathahalli",
+    "display_name": "ORR Marathahalli",
+    "coordinates": [
+      [77.6850, 12.9650], [77.6865, 12.9635], [77.6880, 12.9622],
+      [77.6895, 12.9610], [77.6915, 12.9600], [77.6935, 12.9595],
+      [77.6955, 12.9592], [77.6975, 12.9589], [77.6995, 12.9585],
+      [77.7015, 12.9580], [77.7035, 12.9575], [77.7055, 12.9570],
+      [77.7075, 12.9565], [77.7095, 12.9558], [77.7120, 12.9550],
+      [77.7145, 12.9540], [77.7170, 12.9530], [77.7200, 12.9520]
+    ],
+    "road_name": "Outer Ring Road",
+    "direction": "bidirectional",
+    "length_km": 3.8,
+    "lanes": 6,
+    "baseline_speed_kmh": 40,
+    "peak_speed_kmh": 15,
+    "peak_hours": [[8.0, 10.5], [17.5, 20.0]],
+    "max_density_veh_per_km": 160,
+    "aqicn_station_nearby": "@11293",
+    "notes": "Tech park corridor. Follows ORR curvature precisely."
+  },
+  {
+    "corridor_id": "hebbal",
+    "display_name": "Hebbal Flyover",
+    "coordinates": [
+      [77.5830, 13.0250], [77.5840, 13.0270], [77.5852, 13.0292],
+      [77.5865, 13.0315], [77.5878, 13.0335], [77.5890, 13.0350],
+      [77.5902, 13.0362], [77.5912, 13.0368], [77.5925, 13.0375],
+      [77.5940, 13.0385], [77.5960, 13.0398], [77.5980, 13.0410],
+      [77.6005, 13.0425], [77.6030, 13.0440], [77.6060, 13.0455]
+    ],
+    "road_name": "NH-44 / Bellary Road",
+    "direction": "bidirectional",
+    "length_km": 3.2,
+    "lanes": 8,
+    "baseline_speed_kmh": 45,
+    "peak_speed_kmh": 18,
+    "peak_hours": [[7.0, 10.0], [17.0, 20.0]],
+    "max_density_veh_per_km": 200,
+    "aqicn_station_nearby": null,
+    "notes": "Airport expressway. Traces Hebbal interchange ramps."
+  },
+  {
+    "corridor_id": "whitefield_itpl",
+    "display_name": "Whitefield ITPL Road",
+    "coordinates": [
+      [77.7250, 12.9670], [77.7280, 12.9675], [77.7310, 12.9682],
+      [77.7340, 12.9688], [77.7370, 12.9695], [77.7400, 12.9702],
+      [77.7430, 12.9708], [77.7460, 12.9715], [77.7490, 12.9720],
+      [77.7520, 12.9725], [77.7550, 12.9730], [77.7580, 12.9735],
+      [77.7610, 12.9740], [77.7640, 12.9745]
+    ],
+    "road_name": "ITPL Main Road",
+    "direction": "bidirectional",
+    "length_km": 4.1,
+    "lanes": 4,
+    "baseline_speed_kmh": 30,
+    "peak_speed_kmh": 10,
+    "peak_hours": [[8.5, 10.5], [17.0, 20.0]],
+    "max_density_veh_per_km": 150,
+    "aqicn_station_nearby": null,
+    "notes": "Tech corridor. Traces the gradual ITPL road bend."
+  },
+  {
+    "corridor_id": "kr_puram",
+    "display_name": "KR Puram Bridge",
+    "coordinates": [
+      [77.6720, 12.9990], [77.6745, 13.0000], [77.6775, 13.0012],
+      [77.6805, 13.0025], [77.6835, 13.0038], [77.6865, 13.0052],
+      [77.6895, 13.0068], [77.6925, 13.0082], [77.6955, 13.0098],
+      [77.6985, 13.0112], [77.7015, 13.0125]
+    ],
+    "road_name": "Old Madras Road / NH-75",
+    "direction": "bidirectional",
+    "length_km": 2.5,
+    "lanes": 4,
+    "baseline_speed_kmh": 32,
+    "peak_speed_kmh": 11,
+    "peak_hours": [[7.5, 10.0], [17.0, 20.0]],
+    "max_density_veh_per_km": 170,
+    "aqicn_station_nearby": null,
+    "notes": "Old Madras Road bridge. Precision alignment with bridge deck."
+  },
+  {
+    "corridor_id": "bannerghatta_jpnagar",
+    "display_name": "Bannerghatta Road",
+    "coordinates": [
+      [77.5950, 12.9300], [77.5948, 12.9260], [77.5945, 12.9220],
+      [77.5940, 12.9180], [77.5936, 12.9140], [77.5932, 12.9100],
+      [77.5928, 12.9060], [77.5924, 12.9020], [77.5920, 12.8980],
+      [77.5916, 12.8940], [77.5912, 12.8900], [77.5908, 12.8860],
+      [77.5904, 12.8820], [77.5900, 12.8780]
+    ],
+    "road_name": "Bannerghatta Main Road",
+    "direction": "bidirectional",
+    "length_km": 5.4,
+    "lanes": 4,
+    "baseline_speed_kmh": 28,
+    "peak_speed_kmh": 9,
+    "peak_hours": [[8.0, 10.0], [17.5, 20.5]],
+    "max_density_veh_per_km": 140,
+    "aqicn_station_nearby": null,
+    "notes": "Follows the north-south arterial path perfectly."
+  },
+  {
+    "corridor_id": "hosur_ecity",
+    "display_name": "Hosur Road – E-City",
+    "coordinates": [
+      [77.6234, 12.9171], [77.6250, 12.9125], [77.6270, 12.9080],
+      [77.6295, 12.9035], [77.6325, 12.8990], [77.6360, 12.8940],
+      [77.6400, 12.8890], [77.6440, 12.8840], [77.6485, 12.8790],
+      [77.6535, 12.8740], [77.6590, 12.8690], [77.6650, 12.8640],
+      [77.6710, 12.8590], [77.6780, 12.8540], [77.6850, 12.8450]
+    ],
+    "road_name": "Hosur Road (Elevated)",
+    "direction": "bidirectional",
+    "length_km": 6.2,
+    "lanes": 6,
+    "baseline_speed_kmh": 38,
+    "peak_speed_kmh": 14,
+    "peak_hours": [[7.5, 10.0], [17.0, 20.0]],
+    "max_density_veh_per_km": 160,
+    "aqicn_station_nearby": null,
+    "notes": "Traces the E-City elevated expressway path."
+  },
+  {
+    "corridor_id": "mg_road",
+    "display_name": "MG Road - CBD",
+    "coordinates": [
+      [77.5960, 12.9758], [77.5985, 12.9757], [77.6010, 12.9756],
+      [77.6035, 12.9755], [77.6060, 12.9754], [77.6085, 12.9753],
+      [77.6110, 12.9752], [77.6135, 12.9750], [77.6160, 12.9748],
+      [77.6185, 12.9746], [77.6210, 12.9744], [77.6240, 12.9741]
+    ],
+    "road_name": "Mahatma Gandhi Road",
+    "direction": "one-way-sections",
+    "length_km": 2.2,
+    "lanes": 4,
+    "baseline_speed_kmh": 25,
+    "peak_speed_kmh": 8,
+    "peak_hours": [[9.0, 11.0], [16.0, 20.0]],
+    "max_density_veh_per_km": 190,
+    "aqicn_station_nearby": null,
+    "notes": "CBD core. Accurate grid alignment."
+  }
+]

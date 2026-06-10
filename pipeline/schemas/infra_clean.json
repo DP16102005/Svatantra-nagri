@@ -1,0 +1,13 @@
+[
+    {"name": "sensor_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "city_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "structure_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "timestamp", "type": "TIMESTAMP", "mode": "REQUIRED"},
+    {"name": "strain_microstrain", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "vibration_hz", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "corrosion_mv", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "crack_width_mm", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "temperature_c", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "load_pct_rated", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "data_quality", "type": "STRING", "mode": "NULLABLE"}
+]

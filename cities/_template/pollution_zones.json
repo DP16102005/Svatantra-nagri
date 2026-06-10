@@ -1,0 +1,14 @@
+[
+  {
+    "district": "__DISTRICT__",
+    "display_name": "__DISPLAY_NAME__",
+    "coordinates": [0.0, 0.0],
+    "type": "industrial",
+    "baseline_aqi": 100,
+    "pm25_baseline_ugm3": 45,
+    "major_sources": [],
+    "aqicn_station_id": null,
+    "sensor_ids": [],
+    "notes": ""
+  }
+]

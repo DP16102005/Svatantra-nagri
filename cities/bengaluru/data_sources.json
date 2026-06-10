@@ -1,0 +1,83 @@
+{
+  "city_id": "bengaluru",
+  "data_sources": {
+    "traffic": {
+      "overpass_api": {
+        "url": "https://overpass-api.de/api/interpreter",
+        "type": "rest_api",
+        "auth": "none",
+        "description": "OSM road network data via Overpass API"
+      },
+      "opencity_signals": {
+        "url": "https://data.opencity.in/dataset/bengaluru-city-traffic-signal-data",
+        "type": "csv_download",
+        "auth": "none",
+        "description": "BBMP traffic signal locations"
+      },
+      "bmtc_gtfs": {
+        "url": "https://github.com/Vonter/bmtc-gtfs/raw/main/gtfs/bmtc.zip",
+        "type": "gtfs",
+        "auth": "none",
+        "description": "BMTC bus routes and schedules"
+      }
+    },
+    "air_quality": {
+      "openaq": {
+        "url": "https://api.openaq.org/v3/locations",
+        "type": "rest_api",
+        "auth": "api_key",
+        "env_var": "OPENAQ_API_KEY",
+        "description": "OpenAQ station data and measurements"
+      },
+      "aqicn": {
+        "url": "https://api.waqi.info/feed/",
+        "type": "rest_api",
+        "auth": "token",
+        "env_var": "AQICN_TOKEN",
+        "description": "AQICN real-time AQI data"
+      },
+      "kspcb": {
+        "url": "https://data.opencity.in/dataset/bengaluru-monthly-air-quality-reports",
+        "type": "csv_download",
+        "auth": "none",
+        "description": "KSPCB monthly pollution reports"
+      }
+    },
+    "weather": {
+      "openweathermap": {
+        "url": "https://api.openweathermap.org/data/2.5/weather",
+        "type": "rest_api",
+        "auth": "api_key",
+        "env_var": "OPENWEATHERMAP_API_KEY",
+        "description": "Current weather conditions"
+      },
+      "era5_cds": {
+        "url": "https://cds.climate.copernicus.eu/api/v2",
+        "type": "rest_api",
+        "auth": "cds_key",
+        "env_var": "CDS_API_KEY",
+        "description": "ERA5 reanalysis data"
+      },
+      "opencity_weather": {
+        "url": "https://data.opencity.in/dataset/e57cd149-fd78-4853-80b8-47d3d082845e",
+        "type": "csv_download",
+        "auth": "none",
+        "description": "IMD historical temperature and rainfall"
+      }
+    },
+    "energy": {
+      "kptcl_sldc": {
+        "url": "https://kptclsldc.in/StateGen.aspx",
+        "type": "web_scraper",
+        "auth": "none",
+        "description": "KPTCL SLDC live generation data"
+      },
+      "karnataka_energy": {
+        "url": "https://energy.karnataka.gov.in/info-2/Power+Generation/en",
+        "type": "manual_download",
+        "auth": "none",
+        "description": "Karnataka installed generation capacity"
+      }
+    }
+  }
+}

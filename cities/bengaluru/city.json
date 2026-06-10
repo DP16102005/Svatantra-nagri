@@ -1,0 +1,14 @@
+{
+  "city_id": "bengaluru",
+  "display_name": "Bengaluru",
+  "country": "India",
+  "state": "Karnataka",
+  "map_center": [77.5946, 12.9716],
+  "map_zoom": 11.5,
+  "timezone": "Asia/Kolkata",
+  "mapbox_style": "mapbox://styles/mapbox/dark-v11",
+  "bbox": [77.47, 12.83, 77.78, 13.12],
+  "openweathermap_city_id": 1277333,
+  "phase": 1,
+  "active_agents": ["traffic", "infra", "env"]
+}

@@ -1,0 +1,59 @@
+{
+  "city_id": "bengaluru",
+  "events": [
+    {
+      "event_type": "ipl_match",
+      "venue": "M. Chinnaswamy Stadium",
+      "coordinates": [77.5996, 12.9788],
+      "affected_corridors": ["mg_road", "silk_board"],
+      "typical_dates": ["2026-03-22", "2026-04-05", "2026-04-12", "2026-04-20", "2026-05-01"],
+      "start_time": "16:00",
+      "end_time": "23:30",
+      "traffic_impact_factor": 1.8,
+      "notes": "RCB home games. MG Road and Silk Board see 80% surge."
+    },
+    {
+      "event_type": "tech_park_shift",
+      "description": "IT/ITES shift changes",
+      "affected_corridors": ["whitefield_itpl", "orr_marathahalli", "hosur_ecity", "silk_board"],
+      "shift_times": [
+        {"name": "morning_in", "time": "08:30", "direction": "inbound"},
+        {"name": "evening_out", "time": "17:30", "direction": "outbound"},
+        {"name": "night_shift_in", "time": "21:00", "direction": "inbound"},
+        {"name": "night_shift_out", "time": "06:00", "direction": "outbound"}
+      ],
+      "traffic_impact_factor": 1.5,
+      "notes": "Affects Whitefield, ORR Marathahalli, E-City corridors."
+    },
+    {
+      "event_type": "bbmp_roadwork",
+      "description": "Scheduled BBMP road maintenance",
+      "schedule": [
+        {"corridor_id": "silk_board", "start_date": "2026-04-01", "end_date": "2026-04-15", "lanes_blocked": 2},
+        {"corridor_id": "hebbal", "start_date": "2026-05-01", "end_date": "2026-05-10", "lanes_blocked": 1}
+      ],
+      "traffic_impact_factor": 1.4,
+      "notes": "Scheduled maintenance. Typically night work but delays carry over."
+    },
+    {
+      "event_type": "public_holiday",
+      "holidays": [
+        {"name": "Ugadi", "date": "2026-03-29", "traffic_impact_factor": 0.6},
+        {"name": "Good Friday", "date": "2026-04-03", "traffic_impact_factor": 0.5},
+        {"name": "May Day", "date": "2026-05-01", "traffic_impact_factor": 0.4},
+        {"name": "Independence Day", "date": "2026-08-15", "traffic_impact_factor": 0.3},
+        {"name": "Ganesh Chaturthi", "date": "2026-08-27", "traffic_impact_factor": 0.7},
+        {"name": "Dussehra", "date": "2026-10-17", "traffic_impact_factor": 0.5},
+        {"name": "Kannada Rajyotsava", "date": "2026-11-01", "traffic_impact_factor": 0.4},
+        {"name": "Diwali", "date": "2026-11-05", "traffic_impact_factor": 0.4}
+      ],
+      "notes": "Traffic significantly lower on public holidays."
+    },
+    {
+      "event_type": "metro_disruption",
+      "description": "Namma Metro planned maintenance",
+      "affected_lines": ["purple", "green"],
+      "notes": "Metro disruptions increase road traffic by 20-30% on affected corridors."
+    }
+  ]
+}

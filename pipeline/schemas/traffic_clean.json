@@ -1,0 +1,16 @@
+[
+    {"name": "sensor_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "city_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "corridor_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "timestamp", "type": "TIMESTAMP", "mode": "REQUIRED"},
+    {"name": "vehicle_count", "type": "INTEGER", "mode": "NULLABLE"},
+    {"name": "avg_speed_kmh", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "density_pct", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "heavy_vehicle_pct", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "temp_c", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "humidity_pct", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "rain_mm_1h", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "is_ipl_match", "type": "BOOLEAN", "mode": "NULLABLE"},
+    {"name": "is_peak_hour", "type": "BOOLEAN", "mode": "NULLABLE"},
+    {"name": "is_holiday", "type": "BOOLEAN", "mode": "NULLABLE"}
+]

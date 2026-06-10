@@ -1,0 +1,138 @@
+# ──────────────────────────────────────────────────
+# Svatantra-Nagari — Docker Compose for local dev
+# ──────────────────────────────────────────────────
+version: "3.9"
+
+x-common: &common
+  env_file: .env
+  restart: unless-stopped
+
+services:
+  # ─── Redis (Cloud Memorystore emulation) ──────
+  redis:
+    image: redis:7.0-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+
+  # ─── Pub/Sub Emulator ────────────────────────
+  pubsub-emulator:
+    image: google/cloud-sdk:slim
+    command: >
+      gcloud beta emulators pubsub start
+      --project=svatantra-nagari-dev
+      --host-port=0.0.0.0:8085
+    ports:
+      - "8085:8085"
+
+  # ─── API Service ─────────────────────────────
+  api:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CITY_ID: bengaluru
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - CITY_ID=bengaluru
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PUBSUB_EMULATOR_HOST=pubsub-emulator:8085
+      - ENV=dev
+
+  # ─── Traffic Agent ───────────────────────────
+  traffic-agent:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "agents.traffic_agent.agent"]
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_started
+    environment:
+      - CITY_ID=bengaluru
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - INFRA_AGENT_URL=http://infra-agent:8081
+      - ENV_AGENT_URL=http://env-agent:8082
+      - PUBSUB_EMULATOR_HOST=pubsub-emulator:8085
+
+  # ─── Infra Agent ─────────────────────────────
+  infra-agent:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8081"]
+    ports:
+      - "8081:8081"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - CITY_ID=bengaluru
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PORT=8081
+      - PUBSUB_EMULATOR_HOST=pubsub-emulator:8085
+
+  # ─── Env Agent ───────────────────────────────
+  env-agent:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8082"]
+    ports:
+      - "8082:8082"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - CITY_ID=bengaluru
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PORT=8082
+      - PUBSUB_EMULATOR_HOST=pubsub-emulator:8085
+
+  # ─── Simulator ───────────────────────────────
+  simulator:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "simulator.sensor_publisher"]
+    depends_on:
+      redis:
+        condition: service_healthy
+      pubsub-emulator:
+        condition: service_started
+    environment:
+      - CITY_ID=bengaluru
+      - GCP_PROJECT_ID=svatantra-nagari-dev
+      - PUBSUB_EMULATOR_HOST=pubsub-emulator:8085
+      - PUBLISH_INTERVAL_S=1.0
+
+  # ─── Dashboard ───────────────────────────────
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    environment:
+      - VITE_API_URL=http://localhost:8080
+      - VITE_WS_URL=ws://localhost:8080

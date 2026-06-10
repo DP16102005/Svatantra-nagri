@@ -1,0 +1,14 @@
+{
+  "city_id": "__CITY_ID__",
+  "display_name": "__DISPLAY_NAME__",
+  "country": "India",
+  "state": "__STATE__",
+  "map_center": [0.0, 0.0],
+  "map_zoom": 11.5,
+  "timezone": "Asia/Kolkata",
+  "mapbox_style": "mapbox://styles/mapbox/dark-v11",
+  "bbox": [0.0, 0.0, 0.0, 0.0],
+  "openweathermap_city_id": 0,
+  "phase": 1,
+  "active_agents": ["traffic", "infra", "env"]
+}

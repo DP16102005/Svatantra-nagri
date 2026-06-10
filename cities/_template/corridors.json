@@ -1,0 +1,17 @@
+[
+  {
+    "corridor_id": "__CORRIDOR_ID__",
+    "display_name": "__DISPLAY_NAME__",
+    "coordinates": [[0.0, 0.0], [0.0, 0.0]],
+    "road_name": "__ROAD_NAME__",
+    "direction": "bidirectional",
+    "length_km": 0.0,
+    "lanes": 4,
+    "baseline_speed_kmh": 30,
+    "peak_speed_kmh": 10,
+    "peak_hours": [["08:00", "10:00"], ["17:00", "20:00"]],
+    "max_density_veh_per_km": 150,
+    "aqicn_station_nearby": null,
+    "notes": ""
+  }
+]

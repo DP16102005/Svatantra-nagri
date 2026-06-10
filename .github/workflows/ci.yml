@@ -1,0 +1,67 @@
+name: CI — Svatantra-Nagari
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CITY_ID: bengaluru
+  PYTHONPATH: .
+
+jobs:
+  lint-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff mypy
+      - run: ruff check . --config pyproject.toml
+      - run: mypy agents/ models/ api/ --ignore-missing-imports
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint-typecheck
+    services:
+      redis:
+        image: redis:7.0-alpine
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 10s
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run tests
+        run: |
+          pytest tests/ \
+            --cov=agents --cov=models --cov=api \
+            --cov-report=xml --cov-report=term \
+            -v --tb=short
+        env:
+          REDIS_HOST: localhost
+          REDIS_PORT: 6379
+
+  terraform-validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check
+      - run: terraform init -backend=false
+      - run: terraform validate
+
+  build-docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t svatantra-api:test --build-arg CITY_ID=bengaluru .

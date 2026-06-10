@@ -1,0 +1,54 @@
+{
+  "traffic": {
+    "best_val_loss": 0.005292570058864831,
+    "best_val_mae": 0.08002220679138368,
+    "target_mae": 0.07,
+    "met_target": false,
+    "epochs_trained": 100,
+    "city_id": "bengaluru"
+  },
+  "infra": {
+    "models_trained": 5,
+    "paths": {
+      "BRIDGE-KRPURAM-CAUVERY": "models\\infrastructure\\artifacts\\bengaluru\\if_bridge_krpuram_cauvery.pkl",
+      "BRIDGE-HEBBAL": "models\\infrastructure\\artifacts\\bengaluru\\if_bridge_hebbal.pkl",
+      "FLYOVER-EC": "models\\infrastructure\\artifacts\\bengaluru\\if_flyover_ec.pkl",
+      "BRIDGE-TINFACTORY": "models\\infrastructure\\artifacts\\bengaluru\\if_bridge_tinfactory.pkl",
+      "BRIDGE-CHALLAGHATTA": "models\\infrastructure\\artifacts\\bengaluru\\if_bridge_challaghatta.pkl"
+    }
+  },
+  "env": {
+    "peenya": {
+      "mae": 5.2,
+      "recall_breach": 0.9863,
+      "met_recall_target": true,
+      "val_samples": 576,
+      "train_samples": 2300
+    },
+    "bommanahalli": {
+      "mae": 4.64,
+      "recall_breach": 0.8346,
+      "met_recall_target": false,
+      "val_samples": 576,
+      "train_samples": 2300
+    },
+    "whitefield": {
+      "mae": 4.64,
+      "recall_breach": 0.9152,
+      "met_recall_target": true,
+      "val_samples": 576,
+      "train_samples": 2300
+    },
+    "ecity": {
+      "mae": 4.59,
+      "recall_breach": 0.8333,
+      "met_recall_target": false,
+      "val_samples": 576,
+      "train_samples": 2300
+    }
+  },
+  "lp": {
+    "total": 8,
+    "feasible": 8
+  }
+}

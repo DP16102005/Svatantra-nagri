@@ -1,0 +1,7 @@
+# Example tfvars — NEVER commit real values
+# Copy to terraform.tfvars and fill in
+
+gcp_project = "svatantra-nagari-prod"
+region      = "asia-south1"
+city_id     = "bengaluru"
+environment = "prod"

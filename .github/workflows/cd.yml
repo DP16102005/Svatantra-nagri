@@ -1,0 +1,78 @@
+name: CD — Deploy to GCP
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "dashboard/**"
+  workflow_dispatch:
+    inputs:
+      city_id:
+        description: "City ID to deploy"
+        default: "bengaluru"
+
+env:
+  GCP_PROJECT: svatantra-nagari-prod
+  GCP_REGION: asia-south1
+  ARTIFACT_REGISTRY: asia-south1-docker.pkg.dev/svatantra-nagari-prod/svatantra
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker
+        run: gcloud auth configure-docker ${GCP_REGION}-docker.pkg.dev
+
+      - name: Build and Push
+        run: |
+          CITY_ID=${{ github.event.inputs.city_id || 'bengaluru' }}
+          TAG=${ARTIFACT_REGISTRY}/api:${GITHUB_SHA::8}
+          docker build -t ${TAG} --build-arg CITY_ID=${CITY_ID} .
+          docker push ${TAG}
+
+      - name: Deploy to Cloud Run
+        run: |
+          CITY_ID=${{ github.event.inputs.city_id || 'bengaluru' }}
+          TAG=${ARTIFACT_REGISTRY}/api:${GITHUB_SHA::8}
+          gcloud run deploy svatantra-api \
+            --image ${TAG} \
+            --region ${GCP_REGION} \
+            --platform managed \
+            --set-env-vars CITY_ID=${CITY_ID} \
+            --allow-unauthenticated \
+            --max-instances 10 \
+            --min-instances 1 \
+            --memory 2Gi \
+            --cpu 2
+
+  terraform-apply:
+    needs: build-push
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init
+      - run: terraform apply -auto-approve -var="city_id=${{ github.event.inputs.city_id || 'bengaluru' }}"

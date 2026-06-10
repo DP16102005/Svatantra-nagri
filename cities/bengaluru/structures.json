@@ -1,0 +1,72 @@
+[
+  {
+    "structure_id": "BRIDGE-KRPURAM-CAUVERY",
+    "display_name": "KR Puram Cauvery Bridge",
+    "coordinates": [77.6839, 13.0044],
+    "type": "bridge",
+    "year_built": 1996,
+    "material": "reinforced_concrete",
+    "rated_load_tonnes": 380,
+    "span_m": 95,
+    "baseline_vibration_hz": 4.2,
+    "sensor_ids": ["SG-KRP-001", "SG-KRP-002", "SG-KRP-003", "SG-KRP-004"],
+    "corridor_link": "kr_puram",
+    "notes": "Critical NH-648 crossing. High monsoon strain June-Sept."
+  },
+  {
+    "structure_id": "BRIDGE-HEBBAL",
+    "display_name": "Hebbal Interchange Bridge",
+    "coordinates": [77.5912, 13.0358],
+    "type": "bridge",
+    "year_built": 2008,
+    "material": "prestressed_concrete",
+    "rated_load_tonnes": 520,
+    "span_m": 210,
+    "baseline_vibration_hz": 3.8,
+    "sensor_ids": ["SG-HEB-001", "SG-HEB-002", "SG-HEB-003", "SG-HEB-004"],
+    "corridor_link": "hebbal",
+    "notes": "Multi-level interchange. Extremely high daily traffic volumes."
+  },
+  {
+    "structure_id": "FLYOVER-EC",
+    "display_name": "Electronic City Flyover",
+    "coordinates": [77.6580, 12.8450],
+    "type": "flyover",
+    "year_built": 2014,
+    "material": "steel_composite",
+    "rated_load_tonnes": 290,
+    "span_m": 150,
+    "baseline_vibration_hz": 5.1,
+    "sensor_ids": ["SG-ECF-001", "SG-ECF-002", "SG-ECF-003"],
+    "corridor_link": "hosur_ecity",
+    "notes": "Elevated expressway section. High-frequency vibration baseline."
+  },
+  {
+    "structure_id": "BRIDGE-TINFACTORY",
+    "display_name": "Tin Factory Junction Bridge",
+    "coordinates": [77.6567, 12.9912],
+    "type": "bridge",
+    "year_built": 2002,
+    "material": "reinforced_concrete",
+    "rated_load_tonnes": 260,
+    "span_m": 65,
+    "baseline_vibration_hz": 3.6,
+    "sensor_ids": ["SG-TIN-001", "SG-TIN-002", "SG-TIN-003"],
+    "corridor_link": "whitefield_itpl",
+    "notes": "Junction bridge. ORR ↔ Old Madras Road. Aging structure."
+  },
+  {
+    "structure_id": "BRIDGE-CHALLAGHATTA",
+    "display_name": "Challaghatta Lake Bridge",
+    "coordinates": [77.5645, 12.9503],
+    "type": "bridge",
+    "year_built": 2010,
+    "material": "reinforced_concrete",
+    "rated_load_tonnes": 310,
+    "span_m": 80,
+    "baseline_vibration_hz": 4.8,
+    "sensor_ids": ["SG-CHL-001", "SG-CHL-002", "SG-CHL-003"],
+    "corridor_link": "bannerghatta_jpnagar",
+    "notes": "Lake crossing. Monsoon water level monitoring required."
+  }
+]

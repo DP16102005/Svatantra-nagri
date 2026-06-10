@@ -1,0 +1,16 @@
+[
+  {
+    "structure_id": "__STRUCTURE_ID__",
+    "display_name": "__DISPLAY_NAME__",
+    "coordinates": [0.0, 0.0],
+    "type": "bridge",
+    "year_built": 2000,
+    "material": "reinforced_concrete",
+    "rated_load_tonnes": 300,
+    "span_m": 80,
+    "baseline_vibration_hz": 4.0,
+    "sensor_ids": [],
+    "corridor_link": "__CORRIDOR_ID__",
+    "notes": ""
+  }
+]

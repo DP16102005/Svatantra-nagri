@@ -1,0 +1,15 @@
+[
+    {"name": "sensor_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "city_id", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "district", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "timestamp", "type": "TIMESTAMP", "mode": "REQUIRED"},
+    {"name": "pm25_ugm3", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "pm10_ugm3", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "no2_ugm3", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "co_mgm3", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "o3_ugm3", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "aqi", "type": "INTEGER", "mode": "NULLABLE"},
+    {"name": "coal_gen_mw", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "solar_gen_mw", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "demand_mw", "type": "FLOAT", "mode": "NULLABLE"}
+]
